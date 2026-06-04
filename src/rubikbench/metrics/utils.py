@@ -21,9 +21,13 @@ def norm_val(v: Any, ndigits: int = 3) -> Any:
         Normalized value.
     """
     try:
-        if isinstance(v, float):
-            return round(v, ndigits)
-        if isinstance(v, Decimal):
+        # bool is a subclass of int; keep it as-is so True/False aren't coerced to 1.0/0.0.
+        if isinstance(v, bool):
+            return v
+        # Compare numerics by value, not by type: an int count (118) and the same
+        # value produced via CAST(... AS REAL) (118.0) must normalize identically,
+        # otherwise row_encode's type-keyed sort splits them and EX spuriously fails.
+        if isinstance(v, (int, float, Decimal)):
             return round(float(v), ndigits)
     except Exception:
         pass
