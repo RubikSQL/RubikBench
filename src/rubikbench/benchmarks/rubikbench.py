@@ -32,7 +32,7 @@ DATABASE_NAME = "RubikBench"
 # ── Expected checksums (MD5) ────────────────────────────────────────────────
 # Set to None to skip verification.  Update after each data release.
 EXPECTED_ZIP_MD5 = None  # TODO: compute after next HF upload
-EXPECTED_QUERIES_MD5 = "ada81fc524667aa4567a660fc918bba5"
+EXPECTED_QUERIES_MD5 = "c0b1b84d97cd84e0828428f45b60bc9b"
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────

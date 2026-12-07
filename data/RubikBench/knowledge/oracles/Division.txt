@@ -1,0 +1,1 @@
+When comparing divisions, use 8 peers: each of the 6 automobile brand groups, Accessories, and Services (do not merge the brand groups into Automobiles).

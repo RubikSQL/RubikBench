@@ -347,7 +347,7 @@
   field: national_area_name_en
 - standard_word: Ontario
   synonyms:
-    - ON
+    - "ON"
   type: enum
   field: national_area_name_en
 - standard_word: British Columbia

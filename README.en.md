@@ -244,7 +244,7 @@ RubikBench contains **20 tables** of **4 major categories**, all of them are agg
 
 The products of APEX are divided into **3 major divisions**: *Automobiles*, *Accessories*, and *Services*.
 - *Automobiles* are produced by enterprise brand groups, which are **6 sub-brands** under APEX. Each brand group has its own `INCOME` and `BUDGET_AND_FORECAST` tables.
-- *Accessories* and *Services* each have their own `INCOME` and `BUDGET_AND_FORECAST` tables. Accessories only have equipment revenues and costs, while services only have service revenues and costs.
+- *Accessories* and *Services* each have their own `INCOME` and `BUDGET_AND_FORECAST` tables. Accessories mainly have equipment revenues and costs, while services mainly have service revenues and costs.
 
 The default Caliber is code *A*, which clearly separates equipment and service report items, reflecting the real financial statistics. However, to facilitate cooperation between different divisions, there is also Caliber *B*, which moves 5% of service revenue to equipment revenue.
 
@@ -256,7 +256,7 @@ Financial amounts present both `ptd` (monthly) values and `ytd` (year-to-date) v
 
 ## 3. RubikBench Query Statistics
 
-RubikBench v0.9.2 contains **3198** fully human-verified queries covering diverse financial analysis scenarios, with comprehensive annotations including difficulty levels, query tags, and user context profiles. The queries are written in both English (1,689) and Chinese (1,509), reflecting the bilingual nature of the database.
+RubikBench v0.9.4 contains **3242** fully human-verified queries covering diverse financial analysis scenarios, with comprehensive annotations including difficulty levels, query tags, and user context profiles. The queries are written in both English (1,711) and Chinese (1,531), reflecting the bilingual nature of the database.
 
 <br/>
 
@@ -264,10 +264,10 @@ RubikBench v0.9.2 contains **3198** fully human-verified queries covering divers
 
 | Difficulty | Count | % | Avg. SQL Length | Min SQL Length | Max SQL Length |
 |------------|------:|---:|---------------:|---------------:|---------------:|
-| **Simple** | 1,047 | 32.7% | 218 chars | 11 chars | 1,240 chars |
-| **Moderate** | 1,531 | 47.9% | 641 chars | 213 chars | 3,492 chars |
-| **Challenging** | 415 | 13.0% | 1,755 chars | 339 chars | 3,635 chars |
-| **Nightmare** | 205 | 6.4% | 1,881 chars | 579 chars | 4,183 chars |
+| **Simple** | 1,056 | 32.6% | 217 chars | 11 chars | 1,240 chars |
+| **Moderate** | 1,546 | 47.7% | 648 chars | 201 chars | 3,492 chars |
+| **Challenging** | 429 | 13.2% | 1,699 chars | 339 chars | 3,635 chars |
+| **Nightmare** | 211 | 6.5% | 1,879 chars | 405 chars | 4,183 chars |
 
 <br/>
 
@@ -277,9 +277,9 @@ Queries span all 4 major table categories (a query may reference multiple tables
 
 | Table Category | Queries | Individual Tables |
 |----------------|--------:|:---|
-| **INCOME_\*** | 1,615 | INCOME_ALL (581), INCOME_WEYMOTCOR (153), INCOME_SHIMOTCOR (142), INCOME_TYRAUTGRO (132), INCOME_ACCESSORY (130), INCOME_NOVDYN (122), INCOME_SERVICE (121), INCOME_GALMOTGRO (120), INCOME_CYBVEHSYS (118) |
-| **BUDGET_AND_FORECAST_\*** | 724 | BUDGET_AND_FORECAST_ALL (124), BUDGET_AND_FORECAST_WEYMOTCOR (97), BUDGET_AND_FORECAST_TYRAUTGRO (85), BUDGET_AND_FORECAST_SERVICE (81), BUDGET_AND_FORECAST_SHIMOTCOR (79), BUDGET_AND_FORECAST_NOVDYN (77), BUDGET_AND_FORECAST_ACCESSORY (72), BUDGET_AND_FORECAST_CYBVEHSYS (54), BUDGET_AND_FORECAST_GALMOTGRO (53) |
-| **PROFIT_AND_LOSS** | 408 | — |
+| **INCOME_\*** | 1,635 | INCOME_ALL (597), INCOME_WEYMOTCOR (157), INCOME_SHIMOTCOR (142), INCOME_TYRAUTGRO (130), INCOME_ACCESSORY (130), INCOME_NOVDYN (124), INCOME_SERVICE (121), INCOME_GALMOTGRO (120), INCOME_CYBVEHSYS (118) |
+| **BUDGET_AND_FORECAST_\*** | 728 | BUDGET_AND_FORECAST_ALL (128), BUDGET_AND_FORECAST_WEYMOTCOR (95), BUDGET_AND_FORECAST_SERVICE (83), BUDGET_AND_FORECAST_TYRAUTGRO (83), BUDGET_AND_FORECAST_SHIMOTCOR (79), BUDGET_AND_FORECAST_NOVDYN (79), BUDGET_AND_FORECAST_ACCESSORY (70), BUDGET_AND_FORECAST_GALMOTGRO (55), BUDGET_AND_FORECAST_CYBVEHSYS (54) |
+| **PROFIT_AND_LOSS** | 418 | — |
 | **SALES_LEDGER** | 367 | — |
 
 <br/>
@@ -288,19 +288,19 @@ Queries span all 4 major table categories (a query may reference multiple tables
 
 | SQL Feature | Queries | % |
 |-------------|--------:|---:|
-| `GROUP BY` | 2,296 | 71.8% |
-| `ORDER BY` | 2,139 | 66.9% |
-| `CASE WHEN` | 1,409 | 44.1% |
-| `COALESCE` | 876 | 27.4% |
-| Subquery | 768 | 24.0% |
-| Window Function (`OVER`) | 746 | 23.3% |
-| `LIMIT` | 635 | 19.9% |
-| CTE (`WITH`) | 438 | 13.7% |
-| `HAVING` | 334 | 10.4% |
-| `DISTINCT` | 260 | 8.1% |
+| `GROUP BY` | 2,334 | 72.0% |
+| `ORDER BY` | 2,175 | 67.1% |
+| `CASE WHEN` | 1,436 | 44.3% |
+| `COALESCE` | 865 | 26.7% |
+| Subquery | 806 | 24.9% |
+| Window Function (`OVER`) | 775 | 23.9% |
+| `LIMIT` | 615 | 19.0% |
+| CTE (`WITH`) | 456 | 14.1% |
+| `HAVING` | 328 | 10.1% |
+| `DISTINCT` | 260 | 8.0% |
 | `JOIN` | 94 | 2.9% |
-| `CAST` | 86 | 2.7% |
-| `UNION` | 28 | 0.9% |
+| `CAST` | 94 | 2.9% |
+| `UNION` | 32 | 1.0% |
 
 <br/>
 
@@ -310,12 +310,12 @@ Each query includes a simulated user profile with an occupation field, represent
 
 | Occupation | Count | % | Description |
 |------------|------:|---:|-------------|
-| **Sales** | 707 | 22.1% | Sales representatives and managers |
-| **Finance** | 675 | 21.1% | Financial analysts and accountants |
-| **Management** | 559 | 17.5% | Executive and strategic decision-makers |
-| **Guest** | 363 | 11.4% | External users with limited access |
-| **Developer** | 356 | 11.1% | Technical users and system developers |
-| **Unspecified** | 538 | 16.8% | No specific occupation context |
+| **Sales** | 721 | 22.2% | Sales representatives and managers |
+| **Finance** | 691 | 21.3% | Financial analysts and accountants |
+| **Management** | 573 | 17.7% | Executive and strategic decision-makers |
+| **Guest** | 361 | 11.1% | External users with limited access |
+| **Developer** | 356 | 11.0% | Technical users and system developers |
+| **Unspecified** | 540 | 16.7% | No specific occupation context |
 
 <br/>
 
@@ -998,11 +998,18 @@ To add support for a new benchmark:
 
 ## 9. Update Log
 
+- [2026-12] **RubikBench v0.9.4**: ground-truth corrections (the database is unchanged).
+    - Corrected 737 queries: 328 SQLs, 267 questions, 143 user profiles, 33 output schemas and 43 query times; `order-relevant` was reset on 186 queries, 126 queries gained an accepted alternative SQL (`sql.1`, plus 2 existing `sql.1` updated), 11 gained `sql.2`, and 2 gained `sql.3`.
+    - Added 16 forecast-accuracy queries (12 replacing degenerate IDs Q00178, Q01095, Q01049, Q01683, Q01252, Q02570, Q02642, Q02653, Q02766, Q01373, Q02815, Q00775 and 4 under new IDs Q03199 to Q03202).
+    - Added 40 schema-grounded query copies (Q03203 to Q03242, 20 English + 20 Chinese twins across all difficulty levels) testing transpose, column addition/removal, alternative grouping, percentage/unit scaling, and explicit `↑`/`↓` ordering, for a total of 3242.
+    - Updated `EXPECTED_QUERIES_MD5` and the default English submission template (`submissions/template.json`).
+    - Knowledge: added the `Division` oracle; the top-N clause of the `HHI` oracle now states that shares are taken within the top-N set, as the ground truth does; quoted the Ontario alias `"ON"` in `synonyms.yml`, which YAML parsers read as a boolean; the business description now says that accessories *mainly* have equipment items and services *mainly* have service items.
+
 - [2026-04] **RubikBench v0.9.3**:
     - Added MD5 checksum verification for all downloaded benchmark data.
-    - Migrated internal utilities to [AgentHeaven](https://github.com/Magolor/AgentHeaven).
+    - Migrated internal utilities to [AgentHeaven](https://pypi.org/project/agent-heaven/).
 
-- [2025-02] **RubikBench v0.9.2**:
+- [2026-02] **RubikBench v0.9.2**:
     - Added 3198 queries and query statistics (schema-grounded queries to be added).
     - Integrated BirdSQL MINIDEV benchmark and KaggleDBQA benchmark into RubikBench CLI.
     - Released the RubikBench evaluation toolkit as the open-source Python package [rubikbench](https://pypi.org/project/rubikbench/).

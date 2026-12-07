@@ -16,7 +16,7 @@ RubikBench contains **20 tables** of **4 major categories**, all of them are agg
 
 The products of APEX are divided into **3 major divisions**: *Automobiles*, *Accessories*, and *Services*.
 - *Automobiles* are produced by enterprise brand groups, which are **6 sub-brands** under APEX. Each brand group has its own `INCOME` and `BUDGET_AND_FORECAST` tables.
-- *Accessories* and *Services* each have their own `INCOME` and `BUDGET_AND_FORECAST` tables. Accessories only have equipment revenues and costs, while services only have service revenues and costs.
+- *Accessories* and *Services* each have their own `INCOME` and `BUDGET_AND_FORECAST` tables. Accessories mainly have equipment revenues and costs, while services mainly have service revenues and costs.
 
 The default Caliber is code *A*, which clearly separates equipment and service report items, reflecting the real financial statistics. However, to facilitate the cooperation between different divisions, there are also Caliber *B*, which moves 5% of service revenue to equipment revenue.
 

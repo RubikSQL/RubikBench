@@ -244,7 +244,7 @@ RubikBench 包含 **20 张表**，分属 **4 类主要表**，这些表都是对
 
 APEX 的产品分为 **3 大事业部**：*Automobiles*、*Accessories* 和 *Services*。
 - *Automobiles* 由企业品牌集团生产，APEX 下共有 **6 个子品牌**。每个品牌组都有自己的 `INCOME` 和 `BUDGET_AND_FORECAST` 表。
-- *Accessories* 与 *Services* 各自也有自己的 `INCOME` 和 `BUDGET_AND_FORECAST` 表。Accessories 只包含设备相关收入与成本，Services 只包含服务相关收入与成本。
+- *Accessories* 与 *Services* 各自也有自己的 `INCOME` 和 `BUDGET_AND_FORECAST` 表。Accessories 主要包含设备相关收入与成本，Services 主要包含服务相关收入与成本。
 
 默认口径是 *A*，它严格区分设备类与服务类报表项，更贴近真实财务统计。为了便于跨事业部协同，也提供了口径 *B*，其定义是将 5% 的服务收入转移到设备收入中。
 
@@ -256,7 +256,7 @@ APEX 的产品分为 **3 大事业部**：*Automobiles*、*Accessories* 和 *Ser
 
 ## 3. RubikBench 查询统计
 
-RubikBench v0.9.2 包含 **3198** 条经过完整人工核验的查询，覆盖多种金融分析场景，并带有完整标注，包括难度级别、query tags 和用户上下文画像。查询同时使用英文（1,689 条）和中文（1,509 条）编写，以匹配数据库的双语属性。
+RubikBench v0.9.4 包含 **3242** 条经过完整人工核验的查询，覆盖多种金融分析场景，并带有完整标注，包括难度级别、query tags 和用户上下文画像。查询同时使用英文（1,711 条）和中文（1,531 条）编写，以匹配数据库的双语属性。
 
 <br/>
 
@@ -264,10 +264,10 @@ RubikBench v0.9.2 包含 **3198** 条经过完整人工核验的查询，覆盖�
 
 | 难度 | 数量 | 占比 | 平均 SQL 长度 | 最短 SQL 长度 | 最长 SQL 长度 |
 |------------|------:|---:|---------------:|---------------:|---------------:|
-| **Simple** | 1,047 | 32.7% | 218 chars | 11 chars | 1,240 chars |
-| **Moderate** | 1,531 | 47.9% | 641 chars | 213 chars | 3,492 chars |
-| **Challenging** | 415 | 13.0% | 1,755 chars | 339 chars | 3,635 chars |
-| **Nightmare** | 205 | 6.4% | 1,881 chars | 579 chars | 4,183 chars |
+| **Simple** | 1,056 | 32.6% | 217 chars | 11 chars | 1,240 chars |
+| **Moderate** | 1,546 | 47.7% | 648 chars | 201 chars | 3,492 chars |
+| **Challenging** | 429 | 13.2% | 1,699 chars | 339 chars | 3,635 chars |
+| **Nightmare** | 211 | 6.5% | 1,879 chars | 405 chars | 4,183 chars |
 
 <br/>
 
@@ -277,9 +277,9 @@ RubikBench v0.9.2 包含 **3198** 条经过完整人工核验的查询，覆盖�
 
 | 表类别 | 查询数 | 具体表 |
 |----------------|--------:|:---|
-| **INCOME_\*** | 1,615 | INCOME_ALL (581), INCOME_WEYMOTCOR (153), INCOME_SHIMOTCOR (142), INCOME_TYRAUTGRO (132), INCOME_ACCESSORY (130), INCOME_NOVDYN (122), INCOME_SERVICE (121), INCOME_GALMOTGRO (120), INCOME_CYBVEHSYS (118) |
-| **BUDGET_AND_FORECAST_\*** | 724 | BUDGET_AND_FORECAST_ALL (124), BUDGET_AND_FORECAST_WEYMOTCOR (97), BUDGET_AND_FORECAST_TYRAUTGRO (85), BUDGET_AND_FORECAST_SERVICE (81), BUDGET_AND_FORECAST_SHIMOTCOR (79), BUDGET_AND_FORECAST_NOVDYN (77), BUDGET_AND_FORECAST_ACCESSORY (72), BUDGET_AND_FORECAST_CYBVEHSYS (54), BUDGET_AND_FORECAST_GALMOTGRO (53) |
-| **PROFIT_AND_LOSS** | 408 | — |
+| **INCOME_\*** | 1,635 | INCOME_ALL (597), INCOME_WEYMOTCOR (157), INCOME_SHIMOTCOR (142), INCOME_TYRAUTGRO (130), INCOME_ACCESSORY (130), INCOME_NOVDYN (124), INCOME_SERVICE (121), INCOME_GALMOTGRO (120), INCOME_CYBVEHSYS (118) |
+| **BUDGET_AND_FORECAST_\*** | 728 | BUDGET_AND_FORECAST_ALL (128), BUDGET_AND_FORECAST_WEYMOTCOR (95), BUDGET_AND_FORECAST_SERVICE (83), BUDGET_AND_FORECAST_TYRAUTGRO (83), BUDGET_AND_FORECAST_SHIMOTCOR (79), BUDGET_AND_FORECAST_NOVDYN (79), BUDGET_AND_FORECAST_ACCESSORY (70), BUDGET_AND_FORECAST_GALMOTGRO (55), BUDGET_AND_FORECAST_CYBVEHSYS (54) |
+| **PROFIT_AND_LOSS** | 418 | — |
 | **SALES_LEDGER** | 367 | — |
 
 <br/>
@@ -288,19 +288,19 @@ RubikBench v0.9.2 包含 **3198** 条经过完整人工核验的查询，覆盖�
 
 | SQL 特征 | 查询数 | 占比 |
 |-------------|--------:|---:|
-| `GROUP BY` | 2,296 | 71.8% |
-| `ORDER BY` | 2,139 | 66.9% |
-| `CASE WHEN` | 1,409 | 44.1% |
-| `COALESCE` | 876 | 27.4% |
-| Subquery | 768 | 24.0% |
-| Window Function (`OVER`) | 746 | 23.3% |
-| `LIMIT` | 635 | 19.9% |
-| CTE (`WITH`) | 438 | 13.7% |
-| `HAVING` | 334 | 10.4% |
-| `DISTINCT` | 260 | 8.1% |
+| `GROUP BY` | 2,334 | 72.0% |
+| `ORDER BY` | 2,175 | 67.1% |
+| `CASE WHEN` | 1,436 | 44.3% |
+| `COALESCE` | 865 | 26.7% |
+| Subquery | 806 | 24.9% |
+| Window Function (`OVER`) | 775 | 23.9% |
+| `LIMIT` | 615 | 19.0% |
+| CTE (`WITH`) | 456 | 14.1% |
+| `HAVING` | 328 | 10.1% |
+| `DISTINCT` | 260 | 8.0% |
 | `JOIN` | 94 | 2.9% |
-| `CAST` | 86 | 2.7% |
-| `UNION` | 28 | 0.9% |
+| `CAST` | 94 | 2.9% |
+| `UNION` | 32 | 1.0% |
 
 <br/>
 
@@ -310,12 +310,12 @@ RubikBench v0.9.2 包含 **3198** 条经过完整人工核验的查询，覆盖�
 
 | 职业 | 数量 | 占比 | 描述 |
 |------------|------:|---:|-------------|
-| **Sales** | 707 | 22.1% | 销售代表与销售经理 |
-| **Finance** | 675 | 21.1% | 财务分析师与会计 |
-| **Management** | 559 | 17.5% | 管理层与战略决策者 |
-| **Guest** | 363 | 11.4% | 权限受限的外部用户 |
-| **Developer** | 356 | 11.1% | 技术用户与系统开发者 |
-| **Unspecified** | 538 | 16.8% | 未指定职业背景 |
+| **Sales** | 721 | 22.2% | 销售代表与销售经理 |
+| **Finance** | 691 | 21.3% | 财务分析师与会计 |
+| **Management** | 573 | 17.7% | 管理层与战略决策者 |
+| **Guest** | 361 | 11.1% | 权限受限的外部用户 |
+| **Developer** | 356 | 11.0% | 技术用户与系统开发者 |
+| **Unspecified** | 540 | 16.7% | 未指定职业背景 |
 
 <br/>
 
@@ -997,11 +997,18 @@ rubikbench eval submissions/kaggledbqa.json -B KaggleDBQA --dialect sqlite --ver
 
 ## 9. 更新日志
 
+- [2026-12] **RubikBench v0.9.4**：ground-truth 修正（数据库保持不变）。
+    - 修正 737 条查询：328 条 SQL、267 条问题文本、143 条用户画像、33 条输出 schema 与 43 条查询时间；重置 186 条查询的 `order-relevant`，新增 126 条备选 SQL（`sql.1`，另有 2 条既有 `sql.1` 同步更新）、11 条 `sql.2` 与 2 条 `sql.3`。
+    - 新增 16 条预测准确率（Forecast Accuracy）查询（12 条原地替换退化查询 ID Q00178, Q01095, Q01049, Q01683, Q01252, Q02570, Q02642, Q02653, Q02766, Q01373, Q02815, Q00775，另 4 条使用新 ID Q03199–Q03202）。
+    - 新增 40 条 schema-grounded 查询副本（Q03203–Q03242，20 对中英文双语查询，覆盖全部四个难度等级），涵盖宽长表转置、增删列、替代分组、百分比/单位换算与显式 `↑`/`↓` 排序，查询总数增至 3242 条。
+    - 同步更新 `EXPECTED_QUERIES_MD5` 与英文默认提交模板（`submissions/template.json`）。
+    - 领域知识：新增 `Division` oracle；修正 `HHI` oracle 中 top-N 份额计算口径说明；为 `synonyms.yml` 中的安大略别名 `"ON"` 加上引号以避免 YAML 布尔解析；业务说明中将配件与服务的收入/成本描述由“只包含”修正为“主要包含”。
+
 - [2026-04] **RubikBench v0.9.3**：
     - 新增 MD5 校验，验证所有下载的 benchmark 数据完整性。
-    - 内部工具迁移至 [AgentHeaven](https://github.com/Magolor/AgentHeaven) 框架。
+    - 内部工具迁移至 [AgentHeaven](https://pypi.org/project/agent-heaven/) 框架。
 
-- [2025-02] **RubikBench v0.9.2**：
+- [2026-02] **RubikBench v0.9.2**：
     - 新增 3198 条查询及对应统计（schema-grounded queries 将后续补充）。
     - 在 RubikBench CLI 中集成 BirdSQL MINIDEV 和 KaggleDBQA benchmark。
     - 发布开源 Python 包 [rubikbench](https://pypi.org/project/rubikbench/)。
